@@ -1,0 +1,19 @@
+# --- Frontend (Node/Next.js) ---
+node_modules/
+.next/
+.env*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Backend (Kotlin/Java/IntelliJ) ---
+.idea/
+*.iml
+build/
+.gradle/
+out/
+target/
+
+# --- Système ---
+.DS_Store
+Thumbs.db
