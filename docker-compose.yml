@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. La Base de données
+  mongodb:
+    image: mongo:latest
+    container_name: notekeeper-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db # Pour ne pas perdre les données si on éteint
+
+  # 2. Le Backend (Kotlin)
+  backend:
+    build: ./NoteKeeper-BackEnd
+    container_name: notekeeper-backnd
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+    depends_on:
+      - mongodb # Attend que la BDD soit là
+
+  # 3. Le Frontend (Next.js)
+  frontend:
+    build: ./notekeeper-frontend
+    container_name: notekeeper-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # Le frontend (côté serveur) doit parfois savoir où est l'API
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

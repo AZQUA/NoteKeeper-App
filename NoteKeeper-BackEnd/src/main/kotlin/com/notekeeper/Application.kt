@@ -2,6 +2,8 @@ package com.notekeeper
 
 import io.ktor.server.response.*
 import com.notekeeper.routes.authRoutes
+import com.notekeeper.routes.noteRoutes
+import com.notekeeper.services.NoteService
 import com.notekeeper.services.UserService
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
@@ -21,6 +23,7 @@ fun main() {
 fun Application.module() {
     val cacheService = com.notekeeper.services.CacheService()
     val userService = UserService(cacheService)
+    val noteService = NoteService()
 
     install(ContentNegotiation) {
         json(Json {
@@ -34,6 +37,8 @@ fun Application.module() {
         allowMethod(HttpMethod.Post)
         allowMethod(HttpMethod.Get)
         allowHeader(HttpHeaders.ContentType)
+        allowMethod(HttpMethod.Delete)
+        allowMethod(HttpMethod.Put)
         anyHost()
     }
 
@@ -42,5 +47,6 @@ fun Application.module() {
             call.respondText("Serveur NoteKeeper en ligne ! 🚀")
         }
         authRoutes(userService)
+        noteRoutes(noteService)
     }
 }

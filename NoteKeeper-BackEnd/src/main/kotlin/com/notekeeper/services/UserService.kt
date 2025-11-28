@@ -9,7 +9,8 @@ import org.mindrot.jbcrypt.BCrypt
 class UserService(private val cacheService: CacheService) {
 
     // Attention : remplace bien localhost par 127.0.0.1 pour ton WSL
-    private val client = MongoClient.create("mongodb://127.0.0.1:27017")
+    private val mongoUrl = System.getenv("MONGO_URI") ?: "mongodb://127.0.0.1:27017"
+    private val client = MongoClient.create(mongoUrl)
     private val database = client.getDatabase("auth_app")
     private val userCollection = database.getCollection<User>("users")
 
